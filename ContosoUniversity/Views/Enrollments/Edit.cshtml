@@ -1,4 +1,4 @@
-@model ContosoUnivercity.Models.Enrollment
+@model ContosoUniversity.Models.Enrollment
 
 @{
     ViewData["Title"] = "Edit";
@@ -14,9 +14,9 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="EnrollmentID" />
             <div class="form-group">
-                <label asp-for="CoursID" class="control-label"></label>
-                <input asp-for="CoursID" class="form-control" />
-                <span asp-validation-for="CoursID" class="text-danger"></span>
+                <label asp-for="CourseID" class="control-label"></label>
+                <input asp-for="CourseID" class="form-control" />
+                <span asp-validation-for="CourseID" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="StudentID" class="control-label"></label>

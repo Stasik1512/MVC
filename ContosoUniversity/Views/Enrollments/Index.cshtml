@@ -1,4 +1,4 @@
-@model IEnumerable<ContosoUnivercity.Models.Enrollment>
+@model IEnumerable<ContosoUniversity.Models.Enrollment>
 
 @{
     ViewData["Title"] = "Enrollments";
@@ -13,7 +13,7 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.CoursID)
+                @Html.DisplayNameFor(model => model.CourseID)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.StudentID)
@@ -34,7 +34,7 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(model => item.CoursID)
+                @Html.DisplayFor(model => item.CourseID)
             </td>
             <td>
                 @Html.DisplayFor(model => item.StudentID)
