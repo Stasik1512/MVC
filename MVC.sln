@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.37906.3
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContosoUniversity", "ContosoUniversity\ContosoUniversity.csproj", "{0A759888-648A-4705-83B5-A75D79FBEBCF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Academy", "Academy\Academy.csproj", "{D2BBD753-F916-4B51-BF9C-BD2452D1C56C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{0A759888-648A-4705-83B5-A75D79FBEBCF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0A759888-648A-4705-83B5-A75D79FBEBCF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0A759888-648A-4705-83B5-A75D79FBEBCF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D2BBD753-F916-4B51-BF9C-BD2452D1C56C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2BBD753-F916-4B51-BF9C-BD2452D1C56C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D2BBD753-F916-4B51-BF9C-BD2452D1C56C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D2BBD753-F916-4B51-BF9C-BD2452D1C56C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
