@@ -1,0 +1,20 @@
+﻿.paginated-list
+{
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+}
+	.paginated-list > div > a
+	{
+		/*border:solid 1px;*/
+		border-radius:5px;
+		margin:0 8px;
+		/*background-color:light-gray;*/
+		/*box-shadow:0px 0px 8px 0px gray;*/
+	}
+.current-page 
+{
+	font-weight: 800;
+	color: white;
+	/*box-shadow: 0px 0px 8px 0px gray;*/
+}
