@@ -1,5 +1,5 @@
-@model IEnumerable<ContosoUniversity.Models.Student>
-
+@* @model IEnumerable<ContosoUniversity.Models.Student>*@
+	@model PaginatedList<ContosoUniversity.Models.Student>
 @{
 	ViewData["Title"] = "Students";
 }
@@ -20,18 +20,16 @@
 	<thead>
 		<tr>
 			<th>
-				<a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParam"]">
-					@Html.DisplayNameFor(model => model.LastName)
+				<a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParam"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+					@Html.DisplayNameFor(model => model.First().LastName)
 				</a>
 			</th>
 			<th>
-				<a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParam"]">
-					@Html.DisplayNameFor(model => model.FirstName)
-				</a>
+					@Html.DisplayNameFor(model => model.First().FirstName)
 			</th>
 			<th>
-				<a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParam"]">
-					@Html.DisplayNameFor(model => model.EnrollmentDate)
+				<a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParam"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+					@Html.DisplayNameFor(model => model.First().EnrollmentDate)
 				</a>
 			</th>
 			<th></th>
@@ -59,3 +57,25 @@
 		}
 	</tbody>
 </table>
+
+@{
+	string prevDisabled = Model.HasPreviousPage ? "" : "disabled";
+	string nextDisabled = Model.HasNextPage ? "" : "disabled";
+}
+
+<a	asp-action="Index" 
+	asp-route-sortOrder="@ViewData["CurrentSort"]" 
+	asp-route-pageNumber="@(Model.PageIndex - 1)" 
+	asp-route-currentFilter="@ViewData["CurrentFiltered"]"
+	class="btn btn-defualt @prevDisabled"
+>
+	Prev
+</a>
+<a	asp-action="Index" 
+	asp-route-sortOrder="@ViewData["CurrentSort"]" 
+	asp-route-pageNumber="@(Model.PageIndex + 1)" 
+	asp-route-currentFilter="@ViewData["CurrentFiltered"]"
+	class="btn btn-defualt @nextDisabled" 
+>
+	Next
+</a>
