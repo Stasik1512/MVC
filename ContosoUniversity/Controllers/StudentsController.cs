@@ -15,21 +15,22 @@ public class StudentsController : Controller
 
 	// GET: STUDENTS
 	public async Task<IActionResult> Index(string sortOrder, string searchString, string currentFilter, int? pageNumber)
-	{
+	{	
+		
+		IQueryable<Student> students = from student in _context.Students select student;
+
 		ViewData["CurrentSort"] = sortOrder;
 		if (searchString != null) pageNumber = 1;
 		else searchString = currentFilter;
-		ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : "";
-		ViewData["DateSortParam"] = sortOrder == "date_asc" ? "date_desc" : "date_asc";
+
 
 		ViewData["CurrentFilter"] = searchString;
-
-		IQueryable<Student> students = from student in _context.Students select student;
-
 		if (!String.IsNullOrEmpty(searchString))
 			students = students.Where(s => s.LastName.Contains(searchString) || s.FirstName.Contains(searchString));
 
 
+		ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : "";
+		ViewData["DateSortParam"] = sortOrder == "date_asc" ? "date_desc" : "date_asc";
 		switch (sortOrder)
 		{
 			default:			students = students.OrderBy(s => s.LastName);					break;
@@ -38,7 +39,7 @@ public class StudentsController : Controller
 			case "date_desc":	students = students.OrderByDescending(s => s.EnrollmentDate);	break;
 		}
 
-		int pageSize = 3;
+		int pageSize = 5;
 		return View(await PaginatedList<Student>.CreateAsync(students.AsNoTracking(), pageNumber ?? 1, pageSize));
 
 
