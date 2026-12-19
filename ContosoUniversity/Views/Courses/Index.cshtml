@@ -1,49 +1,95 @@
-@model IEnumerable<ContosoUniversity.Models.Course>
-
+@* @model IEnumerable<ContosoUniversity.Models.Course> *@
+@model PaginatedList<ContosoUniversity.Models.Course>
 @{
-    ViewData["Title"] = "Courses";
+	ViewData["Title"] = "Courses";
 }
 
 <div class="controls">
-    <h1>Courses</h1>
+	<h1>Courses</h1>
+	<form asp-action="Index" method="get">
+		<label>
+			Find by name:
+			<input typeof="search" name="SearchString" value="@ViewData["CurrentFilter"]" />
+		</label>
+		<input type="submit" value="Search" class="btn btn-primary" />
+	</form>
 
-    <a asp-action="Create" class="btn btn-primary">Create New</a>
+	<a asp-action="Create" class="btn btn-primary">Create New</a>
 </div>
-    <table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.CourseID)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Title)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Credits)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.CourseID)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Title)
-            </td>
+<div class="table-container">
+	<table class="table">
+		<thead>
+			<tr>
+				<th>
+					<a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParam"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+						@Html.DisplayNameFor(model => model.First().CourseID)
+					</a>
+				</th>
+				<th>
+					<a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParam"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+						@Html.DisplayNameFor(model => model.First().Title)
+					</a>
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.First().Credits)
+				</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model)
+			{
+			<tr>
+				<td>
+					@Html.DisplayFor(model => item.CourseID)
+				</td>
+				<td>
+					@Html.DisplayFor(model => item.Title)
+				</td>
 
-            <td>
-                @Html.DisplayFor(model => item.Credits)
-            </td>
-            
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.CourseID">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.CourseID">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.CourseID">Delete</a>
-            </td>
-        </tr>
+				<td>
+					@Html.DisplayFor(model => item.Credits)
+				</td>
+
+				<td>
+					<a asp-action="Edit" asp-route-id="@item.CourseID">Edit</a> |
+					<a asp-action="Details" asp-route-id="@item.CourseID">Details</a> |
+					<a asp-action="Delete" asp-route-id="@item.CourseID">Delete</a>
+				</td>
+			</tr>
+			}
+		</tbody>
+	</table>
+</div>
+@{
+	string prevDisabled = Model.HasPreviousPage ? "" : "disabled";
+	string nextDisabled = Model.HasNextPage ? "" : "disabled";
 }
-    </tbody>
-</table>
+<div class="paginated-list">
+	<a	asp-action="Index"
+		asp-route-sortOrder="@ViewData["CurrentSort"]"
+		asp-route-pageNumber="@(Model.PageIndex - 1)"
+		asp-route-currentFiltre="@ViewData["CurrentFilter"]"
+		class="btn btn-gefualt @prevDisabled">
+		Prev
+	</a>
+	<div>
+		@for(int i=1; i <= Model.TotalPages; i++)
+		{
+			<a asp-action="Index"
+			   asp-route-sordOrder="@ViewData["CurrentSort"]"
+			   asp-route-pageNumber="@i"
+			   asp-route-currentFilter="@ViewData["CurrentFilter"]"
+			   class="btn btn-defualt @(i != Model.PageIndex ? "" : "btn-primary current-page")">
+				@(i)
+		   </a>
+		}
+	</div>
+	<a	asp-action="Index"
+		asp-route-sortOrder="@ViewData["CurrentSort"]"
+		asp-route-pageNumber="@(Model.PageIndex + 1)"
+		asp-route-currentFilter="@ViewData["CurrentFilter"]"
+		class="btn btn-defualt @nextDisabled">
+		Next
+	</a>
+</div>

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ContosoUniversity.Models;
+using ContosoUniversity;
 
 public class CoursesController : Controller
 {
@@ -13,9 +14,29 @@ public class CoursesController : Controller
     }
 
     // GET: COURSES
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index(string sortOrder, string searchString, string currentFilter, int? pageNumber)    
     {
-        return View(await _context.Courses.ToListAsync());
+        IQueryable<Course> courses = from course in _context.Courses select course;
+        ViewData["CurrentSort"] = sortOrder;
+        if (searchString != null) pageNumber = 1;
+        else searchString = currentFilter;
+
+        ViewData["CurrentFilter"] = searchString;
+        if(!String.IsNullOrEmpty(searchString))
+            courses = courses.Where(c => c.Title.ToString().Contains(searchString)) /*|| c.Title.ToString().Contains(searchString)*/;
+        ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : "";
+        ViewData["DateSortParam"] = sortOrder == "date_asc" ? "date_desc" : "date_asc";
+        switch (sortOrder)
+        {
+            default:                courses = courses.OrderBy(c => c.CourseID);                     break;
+            case "date_asc":        courses = courses.OrderBy(t => t.Title);                        break;
+            case "name_desc":       courses = courses.OrderByDescending(c => c.Course.CourseID);    break;
+            case "date_desc":       courses = courses.OrderByDescending(t => t.Course.Title);       break;
+        }
+        int pageSize = 5;
+        return View(await PaginatedList<Course>.CreateAsync(courses.AsNoTracking(), pageNumber ?? 1, pageSize));
+
+        //return View(await _context.Courses.ToListAsync());
     }
 
     // GET: COURSES/Details/5
