@@ -1,7 +1,8 @@
-﻿#define DB_INIT_1
-#if DB_INIT_1
+﻿#define DB_INIT_2
 using ContosoUniversity.Data;
 using ContosoUniversity.Models;
+
+#if DB_INIT_1
 
 namespace ContosoUniversity.Data
 {
@@ -76,6 +77,7 @@ namespace ContosoUniversity.Data
 	{
 		public static void Initialize(ContosoUniversityContext context)
 		{
+			context.Database.EnsureCreated();
 			// Look for any students.
 			if (context.Students.Any())
 			{

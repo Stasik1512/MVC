@@ -24,7 +24,7 @@ public class EnrollmentsController : Controller
 
         ViewData["CurrentFilter"] = searchString;
         if(!String.IsNullOrEmpty(searchString))
-           //enrollments = enrollments.Where(e => e.EnrollmentID.Contains(searchString) || e.Student.FirstName.Contains(searchString));
+           enrollments = enrollments.Where(e => e.CourseID.ToString().Contains(searchString) || e.Student.FirstName.Contains(searchString));
 		ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : "";
         ViewData["DateSortParam"] = sortOrder == "date_asc" ? "date_desc" : "date_asc";
         switch (sortOrder)
